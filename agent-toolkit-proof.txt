@@ -1,0 +1,91 @@
+AWS Agent Toolkit — Amplify skill proof
+=======================================
+
+Project: NROOH Trip Planner
+Project region supplied for the AWS project: eu-north-1
+Agent Toolkit service region used for skill catalog commands: us-east-1
+  (per https://docs.aws.amazon.com/agent-toolkit/latest/setup.md — the Agent
+  Toolkit service is available in us-east-1 regardless of the project region)
+Setup guide followed: https://docs.aws.amazon.com/agent-toolkit/latest/setup.md
+Date: 2026-12-27 (Asia/Bahrain)
+
+Honest timeline
+---------------
+The first version of this app was built earlier on 2026-12-27, before this
+skill was installed. The skill was installed afterwards, on 2026-12-27 at
+21:47 Asia/Bahrain (18:47 UTC, file timestamp of the installed SKILL.md),
+and was then used to review the Amplify deployment configuration of this
+project (see "Use after installation" below). This file does not claim the
+skill was present for the initial build.
+
+Toolchain installed from official sources
+-----------------------------------------
+$ aws --version
+aws-cli/2.44.8 Python/3.14.10 Linux/7.0.0-58-generic script-exe/x86_64.ubuntu.24
+
+$ uv --version
+uv 0.14.0 (x86_64-unknown-linux-gnu)
+
+AWS CLI was installed with the official installer from
+https://awscli.amazonaws.com/v2/install.sh (script downloaded and inspected
+first; the installer verified the GPG signature of the AWS CLI package).
+uv was installed with the official installer from https://astral.sh/uv/install.sh
+(script downloaded and inspected first), as required by the setup guide.
+
+Agent detection
+---------------
+$ aws configure agent-toolkit --yes --region us-east-1 --no-sign-request
+Detecting installed AI coding agents...
+  (Claude Code, Cline, Codex, Cursor, Devin, Gemini CLI, Kiro, OpenClaw,
+   OpenCode, Pi and Windsurf were all reported "not found" on this machine)
+aws: [ERROR]: An error occurred (Configuration): No supported AI coding agents found.
+
+No supported coding-agent configuration directory existed on this machine, so
+the standard universal skills directory (~/.agents/skills) was created and the
+skill was installed there with the official command and the documented
+`universal` agent target. No other agent was claimed to be installed.
+
+Skill installation (official command)
+-------------------------------------
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent universal --region us-east-1 --no-sign-request
+  Installed aws-amplify (v3) to Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf) — ~/.agents/skills.
+
+Installed skill: ~/.agents/skills/aws-amplify/SKILL.md
+(name: aws-amplify, version: 3, 100 files, 964K on disk)
+
+Verification
+------------
+$ aws agent-toolkit list-installed-skills --region us-east-1 --no-sign-request
+{
+    "skills": [
+        {
+            "agent": "Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf)",
+            "name": "aws-amplify",
+            "path": "/home/hatch/.agents/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+$ aws agent-toolkit search-skills --search-query aws-amplify --region us-east-1 --no-sign-request
+First catalog result: name "aws-amplify", skillVersion "v3",
+categories ["aws-core"].
+
+Use after installation
+----------------------
+After installation the aws-amplify skill (v3) was read and applied to review
+this project's deployment setup:
+- The project is a static site (index.html, styles.css, app.js, assets/)
+  with an amplify.yml and no backend, auth or database, so no Gen 2/Gen 3
+  backend commands apply; Amplify Hosting static deployment is the correct
+  route and no build step is required.
+- amplify.yml publishes exactly index.html, styles.css, app.js and
+  assets/**/* from the repository root, matching the files in this repo.
+- Manual ZIP deployment must place index.html at the ZIP root (a nested
+  folder causes an Amplify 404); a corrected root-level ZIP was prepared.
+
+Credentials
+-----------
+No AWS credentials, access keys, account IDs or tokens were used, printed or
+stored for this skill installation: the catalog/install commands above were
+run with --no-sign-request. Account sign-in (`aws login`) and any deployment
+under the owner's AWS account remain owner-only steps.
