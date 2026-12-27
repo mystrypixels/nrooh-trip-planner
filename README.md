@@ -1,2 +1,22 @@
-# nrooh-trip-planner
-NROOH Trip Planner — مخطط رحلات منشور على AWS Amplify لمسابقة Amplify Your Ideas. Live: https://main.d2hzpy64cb0jm9.amplifyapp.com
+# NROOH Trip Planner
+
+مخطط رحلات يساعد على تنظيم خطط السفر اليومية ببساطة ووضوح، أُنشئ لمسابقة AWS Builder Center «Amplify Your Ideas» ضمن فئة تحسين الحياة اليومية.
+
+## الرابط المباشر
+
+https://main.d2hzpy64cb0jm9.amplifyapp.com
+
+## النشر على AWS Amplify
+
+التطبيق موقع ثابت يُنشر يدويًا على AWS Amplify Hosting ضمن المستوى المجاني لحساب AWS، من ملف ZIP يحتوي على index.html في الجذر، على فرع main في منطقة eu-north-1. لا يتطلب التطبيق خادمًا خلفيًا أو قاعدة بيانات للتشغيل الأساسي، ما يبقي التكلفة ضمن حدود المستوى المجاني.
+
+## إعادة النشر
+
+1. جهّز ملفات الموقع الثابتة بحيث يكون index.html في جذر ملف ZIP.
+2. افتح تطبيق nrooh-trip-planner في وحدة تحكم AWS Amplify.
+3. اختر Deploy updates لفرع main وارفع ملف ZIP ثم Save and deploy.
+4. افتح الرابط المباشر أعلاه للتحقق من النشر.
+
+## الفكرة
+
+تنظيم الرحلة يستهلك وقتًا في تجميع الوجهات والأنشطة والمواعيد. يهدف NROOH Trip Planner إلى جعل التخطيط اليومي للرحلة أسرع وأوضح من واجهة ويب واحدة متاحة برابط عام.
